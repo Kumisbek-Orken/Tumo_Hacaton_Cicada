@@ -1,0 +1,97 @@
+/* TUMO Astana — Design Tokens (Offline-safe, Senior Division) */
+:root {
+  /* Brand Palette */
+  --color-graphite: #0f1b20;
+  --color-graphite-elevated: #17272e;
+  --color-graphite-muted: #243841;
+  --color-graphite-line: rgba(255, 255, 255, 0.12);
+
+  --color-lime: #8bf57a;
+  --color-lime-hover: #74e962;
+  --color-lime-soft: #eafce6;
+  --color-lime-border: #b8f0ae;
+  --color-lime-ink: #0f3b14;
+
+  --color-violet: #c084fc;
+  --color-violet-hover: #ae69f7;
+  --color-violet-soft: #f5ecfe;
+  --color-violet-border: #dec1fb;
+  --color-violet-ink: #4a147c;
+
+  /* Neutrals */
+  --color-bg: #f4f7f5;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #eef3f0;
+  --color-border: #dce4e0;
+  --color-border-strong: #c2cec8;
+
+  --color-text: #0f1b20;
+  --color-text-secondary: #43565e;
+  --color-text-muted: #5d727a;
+  --color-text-on-dark: #f4f8f6;
+  --color-text-on-dark-muted: #a6b9c0;
+
+  /* Semantic */
+  --color-success: #16a34a;
+  --color-success-soft: #dcfce7;
+  --color-success-ink: #14532d;
+
+  --color-warning: #f59e0b;
+  --color-warning-soft: #fef3c7;
+  --color-warning-border: #fcd34d;
+  --color-warning-ink: #854d0e;
+
+  --color-danger: #ef4444;
+  --color-danger-soft: #fee2e2;
+  --color-danger-border: #fca5a5;
+  --color-danger-ink: #991b1b;
+
+  --color-info: #0284c7;
+  --color-info-soft: #e0f2fe;
+  --color-info-ink: #075985;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 0.9375rem; /* 15px */
+  --text-md: 1rem;        /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.375rem;    /* 22px */
+  --text-2xl: 1.75rem;    /* 28px */
+  --text-3xl: 2.125rem;   /* 34px */
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Layout */
+  --sidebar-width: 256px;
+  --topbar-height: 58px;
+  --bottomnav-height: 68px;
+  --content-max: 1240px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(15, 27, 32, 0.04), 0 8px 24px rgba(15, 27, 32, 0.04);
+  --shadow-hover: 0 4px 10px rgba(15, 27, 32, 0.06), 0 14px 32px rgba(15, 27, 32, 0.07);
+  --shadow-modal: 0 24px 64px rgba(15, 27, 32, 0.28);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease-out);
+  --transition-med: 240ms var(--ease-out);
+}
