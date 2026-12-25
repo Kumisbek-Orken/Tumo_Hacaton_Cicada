@@ -175,10 +175,10 @@ export const MOCK_FRIEND_DIRECTORY = {
 
 /* 4 demo profiles for self-check (credentials checked strictly inside mock api layer) */
 export const MOCK_DEMO_ACCOUNTS = [
-  { learner_id: "TA-2018", username: "zhasmin.utebaeva", password_mock: "demo2018", display_name: "Жасмин Утебаева" },
-  { learner_id: "TA-2005", username: "temirlan.serikov", password_mock: "snow-8302", display_name: "Темирлан Сериков" },
-  { learner_id: "TA-2032", username: "angelina.bekova", password_mock: "star-3828", display_name: "Ангелина Бекова" },
-  { learner_id: "TA-2012", username: "kamila.bekova", password_mock: "ice-5380", display_name: "Камила Бекова" }
+  { learner_id: "TA-2018", username: "zhasmin.utebaeva", password_mock: "", display_name: "Жасмин Утебаева" },
+  { learner_id: "TA-2005", username: "temirlan.serikov", password_mock: "", display_name: "Темирлан Сериков" },
+  { learner_id: "TA-2032", username: "angelina.bekova", password_mock: "", display_name: "Ангелина Бекова" },
+  { learner_id: "TA-2012", username: "kamila.bekova", password_mock: "", display_name: "Камила Бекова" }
 ];
 
 export const MOCK_PROFILES = {
