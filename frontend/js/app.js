@@ -453,7 +453,7 @@ function renderAppShell() {
       "div",
       { class: "sidebar-top" },
       brandLogo(t("brandTitle"), t("brandSub")),
-      APP_CONFIG.USE_MOCK ? el("span", { class: "mock-ribbon", style: { background: "rgba(192,132,252,0.18)", color: "#e9d5ff", "border-color": "rgba(192,132,252,0.38)", "align-self": "flex-start" } }, t("demoMode")) : null,
+      APP_CONFIG.USE_MOCK ? el("span", { class: "mock-ribbon" }, t("demoMode")) : null,
       el(
         "nav",
         { class: "nav-list" },
@@ -693,7 +693,6 @@ function renderDashboardView(container, data) {
         {
           type: "button",
           class: "btn btn-secondary",
-          style: { background: "rgba(255,255,255,0.1)", color: "#fff", "border-color": "rgba(255,255,255,0.22)" },
           onClick: () => goToRoute("map")
         },
         icon("map", 18),
@@ -701,6 +700,16 @@ function renderDashboardView(container, data) {
       )
     )
   );
+
+  const nextWs = data.next_workshop || data.current_workshop;
+  const nextStep = el(
+    "div",
+    { class: "hero-next" },
+    el("span", { class: "hero-meta-label" }, t(!data.next_workshop && data.current_workshop ? "currentWorkshopLabel" : "nextWorkshopLabel")),
+    el("p", { class: "hero-next-title" }, nextWs ? nextWs.title : t("noNextWorkshop")),
+    nextWs ? el("span", { class: "tabular" }, `${localizeDays(nextWs.days)}, ${nextWs.time}, ${t("wsFloorRoom", { floor: nextWs.floor, room: nextWs.room })}`) : null
+  );
+  hero.insertBefore(nextStep, hero.children[1]);
 
   const alerts = [];
   if (isFreeze) {
@@ -925,14 +934,18 @@ function renderDashboardView(container, data) {
       { class: "stack" },
       hero,
       ...alerts,
-      el("div", { class: "grid grid-2" }, attCard, skillsOrOnboardingCard),
       el(
         "div",
-        { class: "grid grid-2" },
-        renderMiniWsCard(data.current_workshop, t("currentWorkshopLabel"), t("noCurrentWorkshop"), true),
-        renderMiniWsCard(data.next_workshop, t("nextWorkshopLabel"), t("noNextWorkshop"), false)
+        { class: "dash" },
+        el(
+          "div",
+          { class: "stack" },
+          data.next_workshop ? renderMiniWsCard(data.next_workshop, t("nextWorkshopLabel"), t("noNextWorkshop"), false) : null,
+          renderMiniWsCard(data.current_workshop, t("currentWorkshopLabel"), t("noCurrentWorkshop"), true),
+          prereqCard
+        ),
+        el("div", { class: "stack" }, attCard, skillsOrOnboardingCard)
       ),
-      prereqCard,
       quickCard
     )
   );
@@ -1271,7 +1284,7 @@ function renderAttendanceView(container, data) {
     ].map((c) =>
       el(
         "div",
-        { class: "card", style: { padding: "16px" } },
+        { class: "card", style: { padding: "var(--space-4)" } },
         el("div", { class: "stat-value tabular", style: { color: c.color } }, String(c.val)),
         el("div", { class: "stat-label" }, c.label)
       )

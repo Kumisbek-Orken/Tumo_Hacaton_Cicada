@@ -175,7 +175,6 @@ function renderHeader() {
           {
             type: "button",
             class: "btn btn-secondary btn-sm",
-            style: { background: "rgba(255,255,255,0.1)", color: "#fff", "border-color": "rgba(255,255,255,0.22)" },
             onClick: openAnotherChildModal
           },
           icon("friends", 16),
@@ -191,7 +190,7 @@ function renderMockPreviewBar() {
   if (!APP_CONFIG.USE_MOCK) return null;
   return el(
     "section",
-    { class: "demo-box", style: { "margin-bottom": "16px" } },
+    { class: "demo-box", style: { "margin-bottom": "var(--radius-card)" } },
     el(
       "div",
       { class: "row-between" },

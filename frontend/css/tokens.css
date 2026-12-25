@@ -1,73 +1,80 @@
-/* TUMO Astana — Design Tokens (Offline-safe, Senior Division) */
+/* TUMO Astana: wayfinding tokens */
 :root {
-  /* Brand Palette */
-  --color-graphite: #0f1b20;
-  --color-graphite-elevated: #17272e;
-  --color-graphite-muted: #243841;
-  --color-graphite-line: rgba(255, 255, 255, 0.12);
+  /* Core Palette (keeps token names for zero-risk drop-in!) */
+  --color-graphite: #151412;
+  --color-graphite-elevated: #24221f;
+  --color-graphite-muted: #37342f;
+  --color-graphite-line: rgba(255, 250, 240, 0.12);
 
-  --color-lime: #8bf57a;
-  --color-lime-hover: #74e962;
-  --color-lime-soft: #eafce6;
-  --color-lime-border: #b8f0ae;
-  --color-lime-ink: #0f3b14;
+  /* Primary Accent: Astana Sky (Cerulean — crisp, high contrast on dark & light) */
+  --color-lime: #2456a6;
+  --color-lime-hover: #1b447f;
+  --color-lime-soft: #e8eef7;
+  --color-lime-border: #7794c4;
+  --color-lime-ink: #17376b;
 
-  --color-violet: #c084fc;
-  --color-violet-hover: #ae69f7;
-  --color-violet-soft: #f5ecfe;
-  --color-violet-border: #dec1fb;
-  --color-violet-ink: #4a147c;
+  /* Secondary Accent: Steppe Terracotta (Warm Clay — distinct, human, zero AI-purple) */
+  --color-violet: #a34f32;
+  --color-violet-hover: #863f27;
+  --color-violet-soft: #f5e9e3;
+  --color-violet-border: #b9806a;
+  --color-violet-ink: #6e3220;
 
-  /* Neutrals */
-  --color-bg: #f4f7f5;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #eef3f0;
-  --color-border: #dce4e0;
-  --color-border-strong: #c2cec8;
+  /* Warm Paper Neutrals */
+  --color-bg: #f4f1ea;
+  --color-surface: #fffefb;
+  --color-surface-subtle: #ebe6db;
+  --color-border: #d6cfc1;
+  --color-border-strong: #857d6e;
 
-  --color-text: #0f1b20;
-  --color-text-secondary: #43565e;
-  --color-text-muted: #5d727a;
-  --color-text-on-dark: #f4f8f6;
-  --color-text-on-dark-muted: #a6b9c0;
+  --color-text: #151412;
+  --color-text-secondary: #47433c;
+  --color-text-muted: #625c52;
+  --color-text-on-dark: #fffefb;
+  --color-text-on-dark-muted: #c5d2e8;
 
   /* Semantic */
-  --color-success: #16a34a;
-  --color-success-soft: #dcfce7;
-  --color-success-ink: #14532d;
+  --color-success: #1f6e4e;
+  --color-success-soft: #e3f3ec;
+  --color-success-ink: #134732;
 
-  --color-warning: #f59e0b;
-  --color-warning-soft: #fef3c7;
-  --color-warning-border: #fcd34d;
-  --color-warning-ink: #854d0e;
+  --color-warning: #955805;
+  --color-warning-soft: #fdf3dc;
+  --color-warning-border: #f0cf82;
+  --color-warning-ink: #7a4804;
 
-  --color-danger: #ef4444;
-  --color-danger-soft: #fee2e2;
-  --color-danger-border: #fca5a5;
-  --color-danger-ink: #991b1b;
+  --color-danger: #c9372c;
+  --color-danger-soft: #fbe8e6;
+  --color-danger-border: #efb2ad;
+  --color-danger-ink: #7f1d17;
 
-  --color-info: #0284c7;
-  --color-info-soft: #e0f2fe;
-  --color-info-ink: #075985;
+  --color-info: #1d5d8f;
+  --color-info-soft: #e6f1fa;
+  --color-info-ink: #133c5c;
+
+  --color-accent: var(--color-lime);
+  --color-accent-rare: var(--color-violet);
+  --color-focus: var(--color-lime);
+  --color-border-control: var(--color-border-strong);
 
   /* Typography */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --text-xs: 0.75rem;     /* 12px */
-  --text-sm: 0.875rem;    /* 14px */
-  --text-base: 0.9375rem; /* 15px */
-  --text-md: 1rem;        /* 16px */
-  --text-lg: 1.125rem;    /* 18px */
-  --text-xl: 1.375rem;    /* 22px */
-  --text-2xl: 1.75rem;    /* 28px */
-  --text-3xl: 2.125rem;   /* 34px */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.85rem;
+  --text-3xl: 2.25rem;
 
-  /* Radii */
-  --radius-xs: 8px;
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-card: 20px;
+  /* Crisp Swiss Radii (replaces puffy AI 20px–24px cards) */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-card: 10px;
   --radius-pill: 999px;
 
   /* Spacing */
@@ -80,18 +87,18 @@
   --space-8: 32px;
 
   /* Layout */
-  --sidebar-width: 256px;
+  --sidebar-width: 248px;
   --topbar-height: 58px;
   --bottomnav-height: 68px;
-  --content-max: 1240px;
+  --content-max: 1220px;
 
-  /* Shadows */
-  --shadow-card: 0 1px 2px rgba(15, 27, 32, 0.04), 0 8px 24px rgba(15, 27, 32, 0.04);
-  --shadow-hover: 0 4px 10px rgba(15, 27, 32, 0.06), 0 14px 32px rgba(15, 27, 32, 0.07);
-  --shadow-modal: 0 24px 64px rgba(15, 27, 32, 0.28);
+  /* Flat architectural shadows (hairline borders do the work!) */
+  --shadow-card: 0 1px 0 rgba(23, 22, 20, 0.04);
+  --shadow-hover: 0 3px 12px rgba(23, 22, 20, 0.07);
+  --shadow-modal: 0 20px 56px rgba(23, 22, 20, 0.28);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-fast: 160ms var(--ease-out);
-  --transition-med: 240ms var(--ease-out);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-med: 220ms var(--ease-out);
 }

@@ -263,11 +263,11 @@ export function attendanceRing(pct, caption = "", options = {}) {
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - clamped / 100);
 
-  let color = "#8bf57a";
+  let tone = "ok";
   if (freezeRisk || clamped < 50) {
-    color = "#ef4444";
+    tone = "risk";
   } else if (clamped < threshold) {
-    color = "#f59e0b";
+    tone = "low";
   }
 
   /* Position threshold tick marker at 70% clockwise starting from 12 o'clock (-90deg) */
@@ -288,14 +288,12 @@ export function attendanceRing(pct, caption = "", options = {}) {
     },
     svgEl("circle", {
       cx, cy, r: radius,
-      fill: "none",
-      stroke: "#e2e8e5",
+      class: "ring-track",
       "stroke-width": stroke
     }),
     svgEl("circle", {
       cx, cy, r: radius,
-      fill: "none",
-      stroke: color,
+      class: `ring-value ring-value--${tone}`,
       "stroke-width": stroke,
       "stroke-linecap": "round",
       "stroke-dasharray": circumference.toFixed(2),
@@ -307,7 +305,7 @@ export function attendanceRing(pct, caption = "", options = {}) {
       y1: (cy + innerR * Math.sin(angleRad)).toFixed(2),
       x2: (cx + outerR * Math.cos(angleRad)).toFixed(2),
       y2: (cy + outerR * Math.sin(angleRad)).toFixed(2),
-      stroke: "#0f1b20",
+      class: "ring-mark",
       "stroke-width": 3,
       "stroke-linecap": "round"
     })
