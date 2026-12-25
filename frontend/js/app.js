@@ -609,6 +609,11 @@ async function copyWeeklySummaryAction() {
   }
 }
 
+function renderWorkshopStatusBadge(status) {
+  const info = workshopStatusInfo(status);
+  return badge(info.label, workshopStatusBadgeVariant(status), false, info.title);
+}
+
 async function loadDashboardPage(container) {
   renderLoadingInto(container);
   try {
@@ -828,7 +833,7 @@ function renderDashboardView(container, data) {
         "div",
         { class: "row-between" },
         el("span", { class: "card-subtitle", style: { "font-weight": "700", margin: "0" } }, label),
-        ws ? badge(ws.status, workshopStatusBadgeVariant(ws.status)) : null
+        ws ? renderWorkshopStatusBadge(ws.status) : null
       ),
       ws
         ? el(
@@ -849,7 +854,19 @@ function renderDashboardView(container, data) {
                 },
                 icon("pin", 16),
                 t("showOnMap")
-              )
+              ),
+              isOngoing
+                ? el(
+                    "button",
+                    {
+                      type: "button",
+                      class: "btn btn-secondary btn-sm",
+                      onClick: () => goToRoute("workshops")
+                    },
+                    t("showPrerequisites"),
+                    icon("chevronRight", 16)
+                  )
+                : null
             )
           )
         : el("p", { class: "card-subtitle" }, emptyLabel)
@@ -930,7 +947,9 @@ function renderDashboardView(container, data) {
         "div",
         { class: "grid grid-2" },
         renderMiniWsCard(data.current_workshop, t("currentWorkshopLabel"), t("noCurrentWorkshop"), true),
-        renderMiniWsCard(data.next_workshop, t("nextWorkshopLabel"), t("noNextWorkshop"), false)
+        data.next_workshop && data.next_workshop.workshop_id !== data.current_workshop?.workshop_id
+          ? renderMiniWsCard(data.next_workshop, t("nextWorkshopLabel"), t("noNextWorkshop"), false)
+          : null
       ),
       prereqCard,
       quickCard
@@ -963,15 +982,18 @@ function renderWorkshopsView(container, data) {
     ? data.status_legend
     : ["Complete", "Participated", "Incomplete", "Withdrawn", "Ongoing", "Subscribed"];
 
-  const renderWsDetail = (ws, title, emptyText, accent) =>
+  const renderWsDetail = (ws, title, emptyText, accent, fullWidth = false) =>
     el(
       "section",
-      { class: accent ? "card card-violet-soft stack-sm" : "card stack-sm" },
+      {
+        class: accent ? "card card-violet-soft stack-sm" : "card stack-sm",
+        style: fullWidth ? { "grid-column": "1 / -1" } : null
+      },
       el(
         "div",
         { class: "row-between" },
         el("h2", { class: "card-title" }, title),
-        ws ? badge(ws.status, workshopStatusBadgeVariant(ws.status)) : null
+        ws ? renderWorkshopStatusBadge(ws.status) : null
       ),
       ws
         ? el(
@@ -1063,7 +1085,7 @@ function renderWorkshopsView(container, data) {
                 el("td", { dataset: { label: t("wsColCycle") } }, localizeCycle(ws.cycle)),
                 el("td", { dataset: { label: t("wsColRoom") } }, t("wsFloorRoom", { floor: ws.floor, room: ws.room })),
                 el("td", { dataset: { label: t("wsColDates") }, class: "tabular" }, `${formatShortDate(ws.start_date)} – ${formatShortDate(ws.end_date)}`),
-                el("td", { dataset: { label: t("wsColStatus") } }, badge(ws.status, workshopStatusBadgeVariant(ws.status))),
+                el("td", { dataset: { label: t("wsColStatus") } }, renderWorkshopStatusBadge(ws.status)),
                 el(
                   "td",
                   { class: "cell-actions" },
@@ -1103,7 +1125,7 @@ function renderWorkshopsView(container, data) {
         return el(
           "div",
           { class: `legend-item ${key === "Participated" ? "is-highlight" : ""}` },
-          el("div", null, badge(info.label, workshopStatusBadgeVariant(key))),
+          el("div", null, badge(info.label, workshopStatusBadgeVariant(key), false, info.title)),
           el("p", { style: { margin: "0", "font-size": "0.8125rem", color: "var(--color-text-secondary)" } }, info.desc)
         );
       })
@@ -1207,8 +1229,8 @@ function renderWorkshopsView(container, data) {
       el(
         "div",
         { class: "grid grid-2" },
-        renderWsDetail(data.current, t("wsCurrentTitle"), t("noCurrentWorkshop"), true),
-        renderWsDetail(data.next, t("wsNextTitle"), t("noNextWorkshop"), false)
+        renderWsDetail(data.current, t("wsCurrentTitle"), t("noCurrentWorkshop"), true, !data.next),
+        data.next ? renderWsDetail(data.next, t("wsNextTitle"), t("noNextWorkshop"), false) : null
       ),
       historyCard,
       legendCard,
@@ -1445,7 +1467,7 @@ function renderMapView(container, scheduleData, rooms) {
               el("strong", null, entry.title),
               el("div", { class: "field-hint" }, `${localizeDays(entry.days)} · ${entry.time} · ${t("wsFloorRoom", { floor: entry.floor, room: entry.room })}`)
             ),
-            badge(entry.status, entry.type === "sl" ? "lime-soft" : workshopStatusBadgeVariant(entry.status))
+            entry.type === "sl" ? badge(entry.status, "lime-soft") : renderWorkshopStatusBadge(entry.status)
           ),
           el("p", { style: { margin: "0", "font-size": "0.8125rem", color: "var(--color-text-secondary)" } }, getLang() === "kk" && entry.note_kk ? entry.note_kk : entry.note_ru || ""),
           el(

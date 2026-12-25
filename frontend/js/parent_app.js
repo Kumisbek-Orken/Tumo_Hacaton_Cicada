@@ -17,7 +17,8 @@ import {
   localizeStage,
   setLang,
   t,
-  translateError
+  translateError,
+  workshopStatusInfo
 } from "./i18n.js";
 import {
   attendanceRing,
@@ -80,6 +81,11 @@ function navigateToToken(token) {
   } else {
     window.location.assign(`/parent/${encodeURIComponent(token)}`);
   }
+}
+
+function renderWorkshopStatusBadge(status) {
+  const info = workshopStatusInfo(status);
+  return badge(info.label, workshopStatusBadgeVariant(status), false, info.title);
 }
 
 function openAnotherChildModal() {
@@ -402,7 +408,7 @@ function renderContent() {
                     el("td", { dataset: { label: t("wsColTitle") } }, el("strong", null, ws.title)),
                     el("td", { dataset: { label: t("wsColCycle") } }, localizeCycle(ws.cycle)),
                     el("td", { dataset: { label: t("wsColRoom") } }, t("wsFloorRoom", { floor: ws.floor, room: ws.room })),
-                    el("td", { dataset: { label: t("wsColStatus") } }, badge(ws.status, workshopStatusBadgeVariant(ws.status)))
+                    el("td", { dataset: { label: t("wsColStatus") } }, renderWorkshopStatusBadge(ws.status))
                   )
                 )
               )
@@ -468,7 +474,7 @@ function renderContent() {
               "div",
               { class: "row-between" },
               el("strong", null, e.title),
-              badge(e.status, e.type === "sl" ? "lime-soft" : workshopStatusBadgeVariant(e.status))
+              e.type === "sl" ? badge(e.status, "lime-soft") : renderWorkshopStatusBadge(e.status)
             ),
             el("div", { class: "field-hint" }, `${localizeDays(e.days)} · ${e.time} · ${t("wsFloorRoom", { floor: e.floor, room: e.room })}`)
           )

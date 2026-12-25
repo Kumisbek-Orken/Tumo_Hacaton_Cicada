@@ -100,8 +100,8 @@ const DICT = {
     decAbsencesHint: "с 01.12 по 21.12",
     belowThreshold: "Ниже 70% — стоит наверстать",
     aboveThreshold: "Выше порога 70%",
-    currentWorkshopLabel: "Текущий воркшоп (Ongoing)",
-    nextWorkshopLabel: "Следующий воркшоп (Subscribed)",
+    currentWorkshopLabel: "Текущий воркшоп",
+    nextWorkshopLabel: "Следующий воркшоп",
     noCurrentWorkshop: "Сейчас нет активного воркшопа",
     noNextWorkshop: "Следующий воркшоп пока не назначен",
     prereqSummaryTitle: "Прогресс пререквизитов",
@@ -121,7 +121,7 @@ const DICT = {
     wsNextTitle: "Следующий воркшоп",
     wsHistoryTitle: "История подписок",
     wsLegendTitle: "Легенда всех 6 статусов",
-    wsLegendSub: "Особенно важно понимать разницу между Complete и Participated",
+    wsLegendSub: "Особенно важно различать статусы «Завершён» и «Участвовал»",
     wsColTitle: "Воркшоп",
     wsColCycle: "Цикл",
     wsColRoom: "Кабинет",
@@ -129,7 +129,8 @@ const DICT = {
     wsColStatus: "Статус",
     wsLeaderLabel: "Workshop leader",
     wsFloorRoom: "{floor} этаж · каб. {room}",
-    showOnMap: "Показать на карте",
+    showOnMap: "Открыть на карте",
+    showPrerequisites: "Пререквизиты",
     emptyHistory: "Подписок на воркшопы пока нет",
     emptyHistoryDesc: "На этапе «Онбординг» сначала проходятся ознакомительные активности.",
     prereqTitle: "Чеклист обязательных пререквизитов",
@@ -155,27 +156,27 @@ const DICT = {
     /* Workshop statuses */
     wsStatuses: {
       Complete: {
-        label: "Complete",
+        label: "Завершён",
         desc: "Воркшоп полностью завершён: посещаемость и итоговая работа зачтены."
       },
       Participated: {
-        label: "Participated",
-        desc: "Это НЕ провал: вы участвовали в занятиях воркшопа, но не закрыли итоговый проект или часть критериев на Complete. Полезно обсудить с коучем, как дойти до полного зачёта."
+        label: "Участвовал",
+        desc: "Это НЕ провал: вы участвовали в занятиях воркшопа, но не закрыли итоговый проект или часть критериев для статуса «Завершён». Полезно обсудить с коучем, как дойти до полного зачёта."
       },
       Incomplete: {
-        label: "Incomplete",
+        label: "Не завершён",
         desc: "Воркшоп не завершён (слишком много пропусков или не выполнены ключевые задания)."
       },
       Withdrawn: {
-        label: "Withdrawn",
+        label: "Отписался",
         desc: "Вы отписались или были сняты с воркшопа до его окончания."
       },
       Ongoing: {
-        label: "Ongoing",
+        label: "Идёт",
         desc: "Текущий воркшоп, который идёт прямо сейчас."
       },
       Subscribed: {
-        label: "Subscribed",
+        label: "Записан",
         desc: "Следующий воркшоп, на который вы уже записаны (будущий цикл)."
       }
     },
@@ -323,7 +324,7 @@ const DICT = {
     /* Smart Assistant */
     assistantTitle: "Умный помощник",
     assistantSubtitle: "Работает без внешних API-ключей — отвечает строго по вашему профилю",
-    assistantWelcome: "Привет! Я помогу разобраться с пропусками, Freeze, пререквизитами, расписанием, кабинетами и статусом Participated. Выберите вопрос ниже или напишите свой.",
+    assistantWelcome: "Привет! Я помогу разобраться с пропусками, Freeze, пререквизитами, расписанием, кабинетами и статусами воркшопов. Выберите вопрос ниже или напишите свой.",
     assistantInputPlaceholder: "Спросите про пропуски, Freeze, кабинет…",
     assistantSend: "Отправить",
     assistantChips: [
@@ -331,7 +332,7 @@ const DICT = {
       "Почему Freeze?",
       "Какие пререквизиты?",
       "Где мой кабинет?",
-      "Что такое Participated?",
+      "Что означает статус «Участвовал»?",
       "Келесі воркшопым қашан?"
     ],
 
@@ -491,8 +492,8 @@ const DICT = {
     decAbsencesHint: "01.12–21.12 аралығы",
     belowThreshold: "70%-дан төмен — толықтыру қажет",
     aboveThreshold: "70% шегінен жоғары",
-    currentWorkshopLabel: "Қазіргі воркшоп (Ongoing)",
-    nextWorkshopLabel: "Келесі воркшопым (Subscribed)",
+    currentWorkshopLabel: "Қазіргі воркшоп",
+    nextWorkshopLabel: "Келесі воркшоп",
     noCurrentWorkshop: "Қазір белсенді воркшоп жоқ",
     noNextWorkshop: "Келесі воркшоп әлі белгіленбеген",
     prereqSummaryTitle: "Пререквизиттер барысы",
@@ -511,7 +512,7 @@ const DICT = {
     wsNextTitle: "Келесі воркшопым",
     wsHistoryTitle: "Жазылулар тарихы",
     wsLegendTitle: "Барлық 6 мәртебенің түсіндірмесі",
-    wsLegendSub: "Complete пен Participated айырмашылығын білу маңызды",
+    wsLegendSub: "«Аяқталды» және «Қатысты» мәртебелерін ажырату маңызды",
     wsColTitle: "Воркшоп",
     wsColCycle: "Цикл",
     wsColRoom: "Кабинет",
@@ -519,7 +520,8 @@ const DICT = {
     wsColStatus: "Мәртебе",
     wsLeaderLabel: "Workshop leader",
     wsFloorRoom: "{floor}-қабат · каб. {room}",
-    showOnMap: "Картада көрсету",
+    showOnMap: "Картадан ашу",
+    showPrerequisites: "Пререквизиттер",
     emptyHistory: "Воркшоптарға жазылулар әлі жоқ",
     emptyHistoryDesc: "«Онбординг» кезеңінде алдымен танысу белсенділіктері өтіледі.",
     prereqTitle: "Міндетті пререквизиттер тізімі",
@@ -544,27 +546,27 @@ const DICT = {
 
     wsStatuses: {
       Complete: {
-        label: "Complete",
+        label: "Аяқталды",
         desc: "Воркшоп толық аяқталды: қатысу да, қорытынды жұмыс та есептелді."
       },
       Participated: {
-        label: "Participated",
-        desc: "Бұл сәтсіздік ЕМЕС: сіз воркшоп сабақтарына қатыстыңыз, бірақ қорытынды жобаны не талаптардың бір бөлігін Complete деңгейіне дейін жаппадыңыз. Коучпен ақылдасыңыз."
+        label: "Қатысты",
+        desc: "Бұл сәтсіздік ЕМЕС: сіз воркшоп сабақтарына қатыстыңыз, бірақ қорытынды жобаны не талаптардың бір бөлігін «Аяқталды» деңгейіне дейін жаппадыңыз. Коучпен ақылдасыңыз."
       },
       Incomplete: {
-        label: "Incomplete",
+        label: "Аяқталмаған",
         desc: "Воркшоп аяқталмады (көп сабақ жіберілген немесе негізгі тапсырмалар орындалмаған)."
       },
       Withdrawn: {
-        label: "Withdrawn",
+        label: "Тіркелуден шықты",
         desc: "Воркшоп аяқталмай тұрып тіркелуден шықтыңыз."
       },
       Ongoing: {
-        label: "Ongoing",
+        label: "Өтіп жатыр",
         desc: "Дәл қазір өтіп жатқан воркшоп."
       },
       Subscribed: {
-        label: "Subscribed",
+        label: "Жазылған",
         desc: "Сіз тіркелген келесі воркшоп (алдағы цикл)."
       }
     },
@@ -707,7 +709,7 @@ const DICT = {
 
     assistantTitle: "Ақылды көмекші",
     assistantSubtitle: "API кілтсіз жұмыс істейді — тек профиліңіздің дерегімен жауап береді",
-    assistantWelcome: "Сәлем! Жіберілген сабақтар, Freeze, пререквизиттер, кесте, кабинеттер және Participated туралы сұрай аласыз. Төмендегі сұрақты таңдаңыз немесе өзіңіз жазыңыз.",
+    assistantWelcome: "Сәлем! Жіберілген сабақтар, Freeze, пререквизиттер, кесте, кабинеттер және воркшоп мәртебелері туралы сұрай аласыз. Төмендегі сұрақты таңдаңыз немесе өзіңіз жазыңыз.",
     assistantInputPlaceholder: "Қатысу, Freeze, кабинет туралы сұраңыз…",
     assistantSend: "Жіберу",
     assistantChips: [
@@ -715,7 +717,7 @@ const DICT = {
       "Неге Freeze тәуекелі?",
       "Қандай пререквизиттер керек?",
       "Кабинетім қайда?",
-      "Participated деген не?",
+      "«Қатысты» мәртебесі нені білдіреді?",
       "Келесі воркшопым қашан?"
     ],
 
@@ -882,7 +884,10 @@ export function localizeStage(stageRu) {
 
 export function workshopStatusInfo(status) {
   const all = tObj("wsStatuses");
-  return all[status] || { label: String(status || ""), desc: "" };
+  const info = all[status];
+  return info
+    ? { ...info, title: String(status) }
+    : { label: String(status || ""), desc: "", title: "" };
 }
 
 export function formatShortDate(iso) {

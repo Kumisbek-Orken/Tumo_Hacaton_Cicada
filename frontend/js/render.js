@@ -218,10 +218,10 @@ export function icon(name, size = 20) {
   return svg;
 }
 
-export function badge(text, variant = "neutral", withDot = false) {
+export function badge(text, variant = "neutral", withDot = false, title = "") {
   return el(
     "span",
-    { class: `badge badge-${variant}` },
+    { class: `badge badge-${variant}`, title: title || null },
     withDot ? el("span", { class: "status-dot", "aria-hidden": "true" }) : null,
     String(text)
   );
